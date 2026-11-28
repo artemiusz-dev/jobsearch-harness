@@ -7,7 +7,7 @@ Applies to: cover letters, application form answers (see `application-forms.md`)
 Add your own entries (other languages, patterns you personally never use) at the bottom of each list. The `human-text` skill reads this file and treats it as an extension of its defaults.
 
 ## Banned phrases and patterns
-**The phrase list lives in one place: `style.banned_phrases` in `profile.yaml`** (global) and `style.channel_banned_phrases` (per channel: dm, recruiter_reply, letter, form_answer). Run `python3 <plugin>/scripts/jobprofile.py --workspace . --json` to see it. Edit the list there, not here; `check_dm.py` and the builders read it from the profile.
+**The phrase list lives in one place: `style.banned_phrases` in `profile.yaml`** (global) and `style.channel_banned_phrases` (per channel: dm, recruiter_reply, letter, form_answer). Run `sh .jobsearch/run jobprofile --json` to see it. Edit the list there, not here; `check_dm.py` and the builders read it from the profile.
 
 The patterns below are about shape, not exact words, so they stay in prose:
 - Opening sentences that start with "I" followed by a self-praising adjective or claim

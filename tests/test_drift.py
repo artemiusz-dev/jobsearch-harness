@@ -148,3 +148,39 @@ def test_backticked_profile_paths_in_the_workspace_template_exist():
         if ref.split(".")[0] in sections and not schema_has(ref.split(".")):
             bad.append(ref)
     assert not bad, bad
+
+
+# ---------------------------------------------------------------- scripts are called through the workspace runtime copy
+RUNTIME_DOCS = [*(p for p in SKILLS if p.parent.name != "init-workspace"), *(ROOT / "template").rglob("*.md"),
+                *(ROOT / "presets").rglob("*.md"), ROOT / "docs" / "migration.md"]
+
+
+@pytest.mark.parametrize("path", RUNTIME_DOCS, ids=lambda p: p.relative_to(ROOT).as_posix())
+def test_no_plugin_script_paths_outside_the_runtime_doc(path):
+    # init-workspace is exempt: it runs from the plugin, before any workspace (and its .jobsearch/) exists
+    text = path.read_text(encoding="utf-8")
+    assert "<plugin>" not in text
+    assert not re.findall(r"CLAUDE_PLUGIN_ROOT\}/(?:scripts|requirements)", text)
+    assert not re.findall(r"python3? \S*scripts/", text)
+
+
+@pytest.mark.parametrize("path", [p for p in SKILLS if p.parent.name != "init-workspace"], ids=lambda p: p.parent.name)
+def test_skills_that_run_scripts_point_to_the_bootstrap(path):
+    text = path.read_text(encoding="utf-8")
+    if ".jobsearch/run" in text:
+        assert "docs/runtime.md" in text
+
+
+def test_every_script_named_in_a_run_command_is_in_the_bundle():
+    import vendor
+    shipped = {n[len("scripts/"):-3] for n in vendor.bundle(ROOT) if n.startswith("scripts/")}
+    docs = [*RUNTIME_DOCS, ROOT / "docs" / "runtime.md"]
+    named = {m for f in docs for m in re.findall(r"\.jobsearch/run ((?:lib/)?[a-z_]+)", f.read_text(encoding="utf-8"))}
+    assert named and named <= shipped, named - shipped
+
+
+def test_workspace_rules_state_the_fallback_themselves():
+    """The only file readable when the plugin has not synced is the workspace CLAUDE.md."""
+    text = (ROOT / "template" / "CLAUDE.md").read_text(encoding="utf-8")
+    for needle in ("sh .jobsearch/run", "device_bash", "Never write replacement scripts"):
+        assert needle in text, needle

@@ -5,7 +5,9 @@ description: "Extracts useful information from the current conversation and pers
 
 # Save Context
 
-Extract valuable information from the current conversation and persist it so future conversations start with better context. Without this, every conversation starts from scratch. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+Extract valuable information from the current conversation and persist it so future conversations start with better context. Without this, every conversation starts from scratch. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## What to extract
 

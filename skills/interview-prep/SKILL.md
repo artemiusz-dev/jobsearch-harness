@@ -5,7 +5,9 @@ description: "Generates company-specific interview preparation packages with res
 
 # Interview Prep
 
-Generates a company-specific interview preparation package by combining web research, the user's STAR stories, the JD analysis and the knowledge base. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+Generates a company-specific interview preparation package by combining web research, the user's STAR stories, the JD analysis and the knowledge base. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## Context
 
@@ -139,7 +141,7 @@ For each mapped story, a 2-3 sentence "elevator version" for when there is no ti
 
 1. Save the package to `<company-folder>/interview-prep.md`.
 2. If the tracker status is still in `$P.tracker.status_roles.open_for_followup` or the screening status, suggest the interview status (`status_roles.interview`) once an interview is confirmed (back up first, per the immutability rule).
-3. Change the tracker only with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_add.py --workspace . add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
+3. Change the tracker only with `sh .jobsearch/run tracker_add add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
 
 ## Important Principles
 

@@ -18,7 +18,7 @@ The sections may come in any order. Headings are found by keyword; a bold, UPPER
 If your headings differ, set `cv_map.summary_heading`, `skills_heading` and `experience_heading` in `profile.yaml`, or give explicit indices in `cv_map.indices`. Check what the builder sees with:
 
 ```
-python3 <plugin>/scripts/lib/cvbuild.py --map --workspace .
+sh .jobsearch/run lib/cvbuild --map
 ```
 
 ## Rules

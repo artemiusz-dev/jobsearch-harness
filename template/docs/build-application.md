@@ -3,7 +3,7 @@
 One spec per application, one builder. No per-company scripts.
 
 ```
-python3 <plugin>/scripts/build_application.py <company-folder> [--cv] [--letter] [--verify] [--spec FILE] [--out-dir DIR] [--force] [--workspace DIR]
+sh .jobsearch/run build_application <company-folder> [--cv] [--letter] [--verify] [--spec FILE] [--out-dir DIR] [--force]
 ```
 
 - Reads `<company-folder>/spec.json`. Builds the sections present (`cv`, `letter`) unless `--cv` / `--letter` narrows it.
@@ -13,7 +13,7 @@ python3 <plugin>/scripts/build_application.py <company-folder> [--cv] [--letter]
 - **Never overwrites existing output** (submitted materials are immutable): use `--out-dir DIR` for a test rebuild; `--force` only on purpose.
 - Exit code 1 if the page count or layout fails.
 - Wording edits = edit `spec.json` and rebuild. Do not clone scripts.
-- Find your base CV's paragraph indices with `python3 <plugin>/scripts/lib/cvbuild.py --map --workspace .`.
+- Find your base CV's paragraph indices with `sh .jobsearch/run lib/cvbuild --map`.
 
 ## Workflow (spec first, build once)
 1. Draft `spec.json` from the JD analysis and the knowledge base (the Factual Grounding Audit applies).

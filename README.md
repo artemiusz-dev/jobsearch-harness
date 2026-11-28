@@ -78,7 +78,10 @@ The scanner never calls a named board. Each `boards` entry in your profile names
 | `scripts/check_dm.py` | Check outbound LinkedIn DMs (sentence cap, banned phrases) |
 | `scripts/netcalc.py` | Net-pay estimates from the market pack |
 | `scripts/cleanup.py` | Dry-run-first removal of temp files |
+| `scripts/vendor.py` | Copy the runtime into a workspace (`.jobsearch/`), check and upgrade it |
 | `scripts/privacy_audit.py` | Pre-push audit for this repository |
+
+In a workspace the scripts run from its own copy, `sh .jobsearch/run <script>`, so they work next to the data in the desktop app, the CLI and linked cloud sessions: see [docs/runtime.md](docs/runtime.md).
 
 ## Privacy and safety
 

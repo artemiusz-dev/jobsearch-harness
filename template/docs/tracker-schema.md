@@ -63,4 +63,4 @@ The `#` column is renumbered after sorting.
 `#`=4 | Company=24 | Role=36 | Source=22 | Status=14 | Match%=10 | Salary=34 | stage columns=12-16 | Next Action=44 | Folder=28 | Updated=12
 
 ## Creating the file
-`init-workspace` creates a tracker with the header row only (column names from `tracker.columns` or the defaults above); the first `restyle_tracker.py` run applies sorting, colors and widths. To rebuild from scratch, regenerate with openpyxl from the existing rows (never lose entries) and run `restyle_tracker.py`.
+`init-workspace` creates a tracker with the header row only (column names from `tracker.columns` or the defaults above); the first `restyle_tracker.py` run applies sorting, colors and widths. To rebuild from scratch, regenerate with openpyxl from the existing rows (never lose entries) and run `sh .jobsearch/run restyle_tracker`.

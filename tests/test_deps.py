@@ -48,7 +48,6 @@ def test_entry_scripts_run_with_help(script):
 
 
 MODULE_TO_PACKAGE = {"yaml": "pyyaml", "jsonschema": "jsonschema", "openpyxl": "openpyxl", "docx": "python-docx", "pypdf": "pypdf"}
-DEV_ONLY = {"pytest"}
 
 
 def _requirement_names(path):
@@ -62,8 +61,8 @@ def _requirement_names(path):
 
 
 def test_bootstrap_modules_match_requirements():
-    """_deps.ensure() must check exactly the runtime packages in requirements.txt (pytest is dev-only)."""
-    req = _requirement_names(SCRIPTS.parent / "requirements.txt") - DEV_ONLY
+    """_deps.ensure() must check exactly the runtime packages in requirements.txt ."""
+    req = _requirement_names(SCRIPTS.parent / "requirements.txt")
     assert set(_deps.MODULES) == set(MODULE_TO_PACKAGE), "update MODULE_TO_PACKAGE in this test with _deps.MODULES"
     assert {MODULE_TO_PACKAGE[m] for m in _deps.MODULES} == req
 

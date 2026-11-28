@@ -13,7 +13,7 @@ All company folders follow `paths.output_dir_pattern` from `profile.yaml` (defau
 
 `cleanup.py` (dry-run by default) targets only:
 
-**Recursive (all subdirectories, except the backup dir, `node_modules`, `.git`, `.venv`):**
+**Recursive (all subdirectories, except the backup dir, `.jobsearch`, `node_modules`, `.git`, `.venv`):**
 - `.DS_Store` (macOS metadata)
 - `.~lock.*` (LibreOffice stale lock files)
 - `*.tmp`
@@ -24,7 +24,7 @@ It never deletes files by extension-less name or by guesswork. To remove anythin
 ## When to run cleanup
 
 - After every CV or letter build that involves PDF conversion (LibreOffice leaves lock files).
-- Periodically when the workspace feels cluttered: `cleanup.py --workspace .` (dry run) first, then `--execute`.
+- Periodically when the workspace feels cluttered: `sh .jobsearch/run cleanup` (dry run) first, then `--execute`.
 - Do not clean by hand; use the script to avoid deleting real files.
 
 ## Files that stay at the workspace root
@@ -39,6 +39,7 @@ It never deletes files by extension-less name or by guesswork. To remove anythin
 - `company_research/`: research cache (30-day TTL, created on first use)
 - `upskill/`: upskill reports
 - the backup directory (`paths.backup_dir`)
+- `.jobsearch/`: the runtime copy of the plugin scripts (written by `vendor.py`; do not edit)
 
 ## What must never be committed to a public repository
 

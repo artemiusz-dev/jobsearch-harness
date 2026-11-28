@@ -5,7 +5,9 @@ description: "Drafts professional responses to recruiter messages on LinkedIn, e
 
 # Recruiter Responder
 
-Assesses recruiter outreach and drafts an appropriate response: interested, need-more-info, or polite decline. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+Assesses recruiter outreach and drafts an appropriate response: interested, need-more-info, or polite decline. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## Context
 
@@ -118,7 +120,7 @@ Reply in the language the recruiter used, if the user is comfortable in it (chec
 
 Use this section when the user asks for a cold message or outreach to a recruiter, hiring manager or warm contact (including the warm-intro message from the Referral-First rule). It does not apply to replies to inbound messages above.
 
-**Length: at most `$P.style.limits.dm_sentences` sentences, hard cap, counted after the greeting.** Long messages signal low confidence and read as AI-generated. Short ones get read. A location or availability remark is not a fourth sentence: fold it into the pitch sentence. Never self-certify the count: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/check_dm.py "<message>"` (or `--file` for several drafts separated by blank lines) and rewrite until it prints OK for every draft.
+**Length: at most `$P.style.limits.dm_sentences` sentences, hard cap, counted after the greeting.** Long messages signal low confidence and read as AI-generated. Short ones get read. A location or availability remark is not a fourth sentence: fold it into the pitch sentence. Never self-certify the count: run `sh .jobsearch/run check_dm "<message>"` (or `--file` for several drafts separated by blank lines) and rewrite until it prints OK for every draft.
 
 **Structure (up to the sentence cap):**
 1. **Context hook:** why this specific person (shared employer, they follow the user's content, their profile says they are hiring).
@@ -137,8 +139,8 @@ When drafting several DMs at once, check that no two share the same opening or c
 ## Post-Completion Workflow
 
 - If a company and role are identifiable and the user is interested, suggest adding it to the tracker with an appropriate status (back up first, per the immutability rule).
-- Before drafting, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_query.py --workspace . match "<company>"` and mention any application to the same company within `$P.followups.history_window_days` (never an auto-skip; surface it).
-- Change the tracker only with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_add.py --workspace . add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
+- Before drafting, run `sh .jobsearch/run tracker_query match "<company>"` and mention any application to the same company within `$P.followups.history_window_days` (never an auto-skip; surface it).
+- Change the tracker only with `sh .jobsearch/run tracker_add add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
 
 ## Important Principles
 

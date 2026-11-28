@@ -4,9 +4,18 @@ This file is read at the start of every session. It holds the always-needed rule
 
 ---
 
+## Running Scripts
+
+- Run every script from the workspace root as `sh .jobsearch/run <script> [args]` (`<script>` is the file name without `.py`; the workspace is set for you).
+- `.jobsearch/` is a copy of the plugin's runtime and works even when the plugin is not available. In a linked cloud session run it on the computer that holds this folder (`device_bash`), never by staging the tracker to the cloud container. Nothing can be deleted there.
+- Never write replacement scripts and never edit the tracker with ad-hoc code. Do not edit files in `.jobsearch/`; the plugin's `docs/runtime.md` says how to update it.
+- No `.jobsearch/` and no plugin: stop and tell the user.
+
+---
+
 ## Knowledge Base
 
-**`profile.yaml`** - machine-readable facts: identity, targets (roles, seniority, stacks), accepted locations, compensation floor and ask, languages, work authorization, scoring weights and thresholds, boards, follow-up limits. Scripts and skills read it. Validate with `python3 <plugin>/scripts/jobprofile.py --workspace .`.
+**`profile.yaml`** - machine-readable facts: identity, targets (roles, seniority, stacks), accepted locations, compensation floor and ask, languages, work authorization, scoring weights and thresholds, boards, follow-up limits. Scripts and skills read it. Validate with `sh .jobsearch/run jobprofile`.
 
 **`knowledge-base.md`** - **single source of truth** for biographical facts: personal and logistics (availability, contacts), career timeline, quantifiable achievements, skills depth, gap inventory, domain experience, STAR stories (authoritative full versions), tailoring patterns, cover letter angles, education. Always consult it before CV tailoring, cover letters or interview prep. Other files derive from it; never contradict it.
 
@@ -71,7 +80,7 @@ Applies to every skill and subagent that reads a posting, recruiter message, agg
 ## Applications Tracker (summary - full: `docs/tracker-schema.md`)
 
 - Sheet `Pipeline`. Columns, valid statuses, sort order and styling are in `docs/tracker-schema.md` and can be overridden in `profile.yaml` (`tracker`).
-- Change rows only with `python3 <plugin>/scripts/tracker_add.py --workspace . add|update ...` (backup, status and date validation, duplicate check, restyle; exit code 2 means ask the user). Never edit the xlsx directly. `restyle_tracker.py --workspace .` re-sorts and re-styles after a manual rebuild.
+- Change rows only with `sh .jobsearch/run tracker_add add|update ...` (backup, status and date validation, duplicate check, restyle; exit code 2 means ask the user). Never edit the xlsx directly. `sh .jobsearch/run restyle_tracker` re-sorts and re-styles after a manual rebuild.
 
 ---
 
@@ -131,7 +140,7 @@ Before making **any** change to the tracker (data updates, status changes, new r
 1. Copy the current file to `<backup_dir>/<tracker-name>_YYYY-MM-DD_HHMMSS.xlsx` **before** writing (`paths.backup_dir` in the profile).
 2. Never overwrite or delete backup files. Multiple timestamped versions coexist.
 3. `tracker_add.py` and `restyle_tracker.py` do this automatically and never overwrite an existing backup. Do not modify the tracker any other way; if a rebuild needs openpyxl, back it up first.
-4. To revert: copy the desired backup over the tracker and re-run `restyle_tracker.py`.
+4. To revert: copy the desired backup over the tracker and re-run `sh .jobsearch/run restyle_tracker`.
 
 Submitted application materials are immutable too: the CV builder refuses to overwrite existing output unless `--force` is given.
 
@@ -146,7 +155,7 @@ The knowledge base is the single source of truth. When it changes (gap confirmed
 ## Follow-up Rules
 
 Overrides the followup-tracker skill where they differ.
-- **Find them with the script:** `python3 <plugin>/scripts/tracker_query.py --workspace . quiet` lists rows in `tracker.status_roles.open_for_followup` quiet for their first-follow-up window (`followups.first_after_days`, or `followups.by_status` for that status), with fewer than `followups.max_followups` follow-ups, and separately rows quiet for `followups.stale_after_days`.
+- **Find them with the script:** `sh .jobsearch/run tracker_query quiet` lists rows in `tracker.status_roles.open_for_followup` quiet for their first-follow-up window (`followups.first_after_days`, or `followups.by_status` for that status), with fewer than `followups.max_followups` follow-ups, and separately rows quiet for `followups.stale_after_days`.
 - **Max follow-ups per application = `followups.max_followups`** (default two). After the last silent one, do not offer another; propose closing the row.
 - **Draft only, never send** (`followups.draft_only`). Length `style.limits.followup_words`, in the channel of the original application, Humanize voice, direct address, one sentence restating interest in the specific role, one value reminder, one question about timeline. No "just checking in".
 - **No new claims.** Every statement comes from the CV and letter that were actually submitted.
@@ -167,7 +176,7 @@ Read the file before running either.
 
 Read the matching part of `docs/workflows.md` before: analyzing a JD (includes the `tracker_query.py match` duplicate check), saving a JD analysis, tailoring a CV, writing a cover letter, marking an application submitted, handling a rejection, preparing for an interview, or rebuilding the tracker.
 Standing rules:
-- Any status change updates the tracker row (Status, stage date, Next Action, Updated) with `python3 <plugin>/scripts/tracker_add.py --workspace . add|update ...`.
+- Any status change updates the tracker row (Status, stage date, Next Action, Updated) with `sh .jobsearch/run tracker_add add|update ...`.
 - A prior skipped, rejected or withdrawn row at the same company never auto-skips a new role: surface the history, then analyze on its own merits.
 - For every new position (scan table, JD analysis, CV tailoring, recruiter message) run `tracker_query.py match "<Company>"` and list every row at the same company whose applied or updated date falls within `followups.history_window_days`, any status. Show it in the scan table Notes and as a `Prior applications (N days)` line in `analysis.md`; write "none" when there are none. Flag same-team repeats and possible duplicate requisitions.
 - Cover letters only when the user explicitly asks.
@@ -177,7 +186,7 @@ Standing rules:
 ## Workspace Hygiene (full: `docs/workspace-hygiene.md`)
 
 - Company folders: lowercase kebab-case, `company-slug-role-slug-YYYY-MM-DD` (pattern in `paths.output_dir_pattern`), date suffix mandatory.
-- Clean up only with `cleanup.py` (dry run first, then `--execute`), never by hand. Run it after PDF conversions (LibreOffice leaves lock files).
+- Clean up only with `sh .jobsearch/run cleanup` (dry run first, then `--execute`), never by hand. Run it after PDF conversions (LibreOffice leaves lock files).
 - The list of root files that must stay is in the full file.
 
 ---
@@ -198,4 +207,4 @@ Standing rules:
 | `docs/build-application.md` | building a CV or letter from a spec |
 | `application-forms.md` | free-text portal fields |
 
-Build tooling: `python3 <plugin>/scripts/build_application.py <company-folder> --cv --letter --verify --workspace .` builds the CV and letter from `<company-folder>/spec.json` (see `docs/build-application.md`).
+Build tooling: `sh .jobsearch/run build_application <company-folder> --cv --letter --verify` builds the CV and letter from `<company-folder>/spec.json` (see `docs/build-application.md`).
