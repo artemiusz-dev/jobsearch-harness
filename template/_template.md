@@ -111,6 +111,6 @@
 ## Actions
 
 - [ ] Save this analysis as `<company-folder>/analysis.md` and the posting text as `job-posting.md`
-- [ ] Update the tracker row and run `restyle_tracker.py`
+- [ ] Update the tracker row with `sh .jobsearch/run tracker_add update ...`
 - [ ] Tailor the CV from `<company-folder>/spec.json` (cv-tailor)
 - [ ] Update `pipeline.md` if there are blockers or signals

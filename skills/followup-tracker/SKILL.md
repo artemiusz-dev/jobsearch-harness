@@ -5,17 +5,19 @@ description: "Scans the applications tracker for overdue follow-ups and drafts f
 
 # Follow-Up Tracker
 
-Reads the applications tracker, identifies applications that need follow-up based on time rules, and drafts ready-to-send messages for LinkedIn or email. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+Reads the applications tracker, identifies applications that need follow-up based on time rules, and drafts ready-to-send messages for LinkedIn or email. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## Context
 
 The tracker is `$P.paths.tracker`, sheet `$P.tracker.sheet`. Column headers come from `$P.tracker.fields` and `$P.tracker.stages`. Timing comes only from `$P.followups`: `first_after_days` and `second_after_days` (a status listed in `by_status` overrides them), `max_followups`, `stale_after_days`, `marker`, `history_window_days`, `referral_first`, `draft_only`. This skill states no day counts of its own; if a number below seems missing, it is in the profile.
 
-For a quick mechanical pass, run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_query.py --workspace . quiet`; it lists rows whose status is in `$P.tracker.status_roles.open_for_followup`, quiet for their first-follow-up window, with fewer than `max_followups` logged follow-ups (counted from `$P.followups.marker` in the next-action column) plus stale-sweep candidates. Then apply the full rules below.
+For a quick mechanical pass, run `sh .jobsearch/run tracker_query quiet`; it lists rows whose status is in `$P.tracker.status_roles.open_for_followup`, quiet for their first-follow-up window, with fewer than `max_followups` logged follow-ups (counted from `$P.followups.marker` in the next-action column) plus stale-sweep candidates. Then apply the full rules below.
 
 ## When Triggered
 
-1. Read the tracker for the current pipeline state with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_query.py --workspace . summary` (rows per status, stage counts, age of open applications) and `... quiet` for the candidates. Never read the xlsx with your own `openpyxl` snippet: the system Python usually lacks it and the plugin scripts install what they need.
+1. Read the tracker for the current pipeline state with `sh .jobsearch/run tracker_query summary` (rows per status, stage counts, age of open applications) and `... quiet` for the candidates. Never read the xlsx with your own `openpyxl` snippet: the system Python usually lacks it and the plugin scripts install what they need.
 2. Compute days since last activity for each active application.
 3. Classify each by urgency.
 4. Draft follow-ups for overdue items.
@@ -116,7 +118,7 @@ Then each drafted follow-up under its own heading: company, channel (LinkedIn/em
 ## Post-Completion Workflow
 
 - If a follow-up gets a response, suggest updating the tracker status and date (back up first, per the immutability rule), and record sent follow-ups with the text from `$P.followups.marker` (`{date}` = YYYY-MM-DD) in the next-action column so `tracker_query.py quiet` counts them. Skills only draft: `$P.followups.draft_only` is true, nothing is sent.
-- Change the tracker only with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_add.py --workspace . add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
+- Change the tracker only with `sh .jobsearch/run tracker_add add|update ...` (backup, status and date validation, duplicate check and restyle in one step; exit code 2 means ask the user); never edit the xlsx directly.
 
 ## Important Principles
 

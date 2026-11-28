@@ -11,9 +11,11 @@ Two modes:
 - **Review mode** - the user pastes existing text; rewrite it to sound human.
 - **Generation mode** - applied proactively to your own output before delivering it.
 
-In a job-search workspace, the banned phrases are `style.banned_phrases` (plus `style.channel_banned_phrases` for the channel) in the merged profile (`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json`), and `docs/humanize-rule.md` holds the voice and structure rules; both extend and override this skill's defaults.
+In a job-search workspace, the banned phrases are `style.banned_phrases` (plus `style.channel_banned_phrases` for the channel) in the merged profile (`sh .jobsearch/run jobprofile --json`), and `docs/humanize-rule.md` holds the voice and structure rules; both extend and override this skill's defaults.
 
 ---
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## Core Principle
 

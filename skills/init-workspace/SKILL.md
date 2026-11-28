@@ -42,7 +42,7 @@ If the script reports an error, relay it plainly and fix the answer; never edit 
 
 ## What the workspace contains
 
-`profile.yaml`, `CLAUDE.md`, `docs/` (rules, with the market's salary rules as `docs/salary-rules.md`), `application-forms.md`, `_template.md`, skeleton files renamed for use (`knowledge-base.md`, `interview-kb-hard-skills.md`, `interview-kb-soft-skills.md`, `pipeline.md`), `cv_base/` with the CV, an empty `applications-tracker.xlsx`, and a `.gitignore` safety net.
+`profile.yaml`, `CLAUDE.md`, `docs/` (rules, with the market's salary rules as `docs/salary-rules.md`), `application-forms.md`, `_template.md`, skeleton files renamed for use (`knowledge-base.md`, `interview-kb-hard-skills.md`, `interview-kb-soft-skills.md`, `pipeline.md`), `cv_base/` with the CV, an empty `applications-tracker.xlsx`, `.jobsearch/` (the runtime copy the other skills run, see `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`), and a `.gitignore` safety net.
 
 ## Hand-off
 

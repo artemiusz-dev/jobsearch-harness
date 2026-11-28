@@ -7,16 +7,18 @@ description: "Searches the job boards configured in profile.yaml for roles match
 
 Searches the configured job boards, triages each result with a fast fit check, and delivers a prioritized table so the user can decide where to invest time on full analysis and applications.
 
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
+
 ## Context
 
 All user-specific facts come from the workspace, never from this skill:
 
-- `profile.yaml` (workspace root): targets (roles, seniority, stacks, keywords), locations, compensation floor, languages, work authorization, boards, scoring. Validate it first with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace .`.
+- `profile.yaml` (workspace root): targets (roles, seniority, stacks, keywords), locations, compensation floor, languages, work authorization, boards, scoring. Validate it first with `sh .jobsearch/run jobprofile`.
 - `CLAUDE.md` and `docs/scoring-rubric.md`: the scoring rubric is the single source of truth for gates, thresholds and the compensation floor. If this skill disagrees with the rubric, the rubric wins.
 - The knowledge base (`paths.knowledge_base`) for skills, gaps and languages.
 - The tracker (`paths.tracker`).
 
-In the rest of this skill, `$P` means a field of `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+In the rest of this skill, `$P` means a field of `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
 
 ## Workflow Overview
 
@@ -35,14 +37,14 @@ In the rest of this skill, `$P` means a field of `profile.yaml`. Read it merged 
 ## Step 1: Check the Tracker
 
 Before searching, note the live tracker's Company + Role pairs. After deduplication, check each remaining company with
-`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_query.py --workspace . match "<Company>" --role "<keywords>"`
+`sh .jobsearch/run tracker_query match "<Company>" --role "<keywords>"`
 instead of loading old trackers into context (it ignores legal suffixes and parenthetical sub-brands). Mark duplicates in the table rather than silently dropping them. For every company that matches, also show applications within `$P.followups.history_window_days` in Notes as `Prior applications (N days): <role, status, date>`. A past skipped, rejected or withdrawn row is information, never an automatic skip (`$P.followups.never_auto_skip_history`).
 
 ---
 
 ## Step 2: Search the Boards
 
-Each entry in `$P.boards` names an **adapter**: a connector or MCP tool pair that follows the contract in `${CLAUDE_PLUGIN_ROOT}/docs/adapters.md` (a search tool and a get-details tool). Resolve each enabled board to its tools as `docs/adapters.md` describes (`boards[].tools` first, then the MCP server named by `adapter`). Skip a board whose tools are not available in this session and report it in the summary as "adapter unavailable: <adapter>". Launch as many searches in parallel as possible.
+Each entry in `$P.boards` names an **adapter**: a connector or MCP tool pair that follows the contract in `.jobsearch/docs/adapters.md` (a search tool and a get-details tool). Resolve each enabled board to its tools as `docs/adapters.md` describes (`boards[].tools` first, then the MCP server named by `adapter`). Skip a board whose tools are not available in this session and report it in the summary as "adapter unavailable: <adapter>". Launch as many searches in parallel as possible.
 
 Build the queries from the profile, not from memory:
 
@@ -155,7 +157,7 @@ Follow the immutability rule in `CLAUDE.md` (back up before writing). For each r
 - **Discuss (Moderate Fit):** do NOT add automatically; list for the user to decide.
 - **Skip:** add a row with the skip status from `$P.tracker.status_roles.closed` (the one meant for skipped roles) and a short reason in Next Action.
 
-Add each row with `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/tracker_add.py --workspace . add|update ...` (it backs up, validates, flags duplicates with exit code 2 and restyles); never edit the xlsx directly. Then report how many rows were added as new, how many as skipped, and how many need the user's decision (Discuss).
+Add each row with `sh .jobsearch/run tracker_add add|update ...` (it backs up, validates, flags duplicates with exit code 2 and restyles); never edit the xlsx directly. Then report how many rows were added as new, how many as skipped, and how many need the user's decision (Discuss).
 
 ---
 

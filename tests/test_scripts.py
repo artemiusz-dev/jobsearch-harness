@@ -55,6 +55,14 @@ def test_cleanup_never_touches_extensionless_files(workspace):
     assert keep.exists()
 
 
+def test_cleanup_leaves_the_runtime_copy_alone(workspace):
+    keep = workspace / ".jobsearch" / "scripts" / "x.tmp"
+    keep.parent.mkdir(parents=True)
+    keep.write_text("x")
+    run("cleanup.py", workspace, "--execute")
+    assert keep.exists()
+
+
 def test_cv_map_by_headings(workspace):
     prof = jp.load_profile(workspace)
     P = docx.Document(str(prof.path("base_cv"))).paragraphs

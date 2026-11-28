@@ -42,6 +42,7 @@ _deps.ensure()
 
 import yaml  # noqa: E402
 import jobprofile as jp  # noqa: E402
+import vendor  # noqa: E402
 
 PLUGIN = jp.PLUGIN_ROOT.resolve()
 TEMPLATE = PLUGIN / "template"
@@ -176,6 +177,7 @@ def init(target: Path, answers: dict, cv: Path | None, market: str, role: str) -
             raise InitError(str(e)) from None
         copy_template(target, market)
         create_tracker(target, merged)
+        vendor.write(PLUGIN, target / vendor.RUNTIME_DIR)
         if cv:
             dest = target / merged["paths"]["base_cv"]
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -192,6 +194,9 @@ def init(target: Path, answers: dict, cv: Path | None, market: str, role: str) -
                 notes.append(f"WARNING could not read the CV: {e}")
         else:
             notes.append("No CV given: put your base CV in cv_base/ (see cv_base/README.md)")
+    except vendor.VendorError as e:
+        _cleanup(target, created)
+        raise InitError(str(e)) from None
     except BaseException:
         _cleanup(target, created)
         raise

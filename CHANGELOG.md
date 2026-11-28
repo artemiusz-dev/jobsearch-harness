@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-11-28
+- Scripts run from a runtime copy inside the workspace (`.jobsearch/`, written by the new `scripts/vendor.py` and by `init-workspace`) as `sh .jobsearch/run <script>`, so they work next to the data in the desktop app, the CLI and cloud sessions linked to the computer. `docs/runtime.md` describes the bootstrap. The copy is upgraded only by a newer version, never over local edits, and nothing is deleted.
+- PDF conversion happens in a temporary folder and the result is copied over: rebuilds work where the data folder refuses deletion, and LibreOffice leaves no lock files next to the data.
+- `pytest` moved from the runtime requirements to the development requirements.
+- Existing workspaces: see "Upgrading a 1.0 workspace" in `docs/migration.md`.
+
 ## 1.0.0 - 2026-11-25
 - First stable release: personal rules have a single source (`profile.yaml` plus workspace docs), scripts and skills hold none, and drift tests guard it.
 - README points to `docs/parity.md` and `docs/migration.md`.

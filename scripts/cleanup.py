@@ -2,7 +2,7 @@
 """
 Workspace cleanup. Removes temp files: LibreOffice lock files, .DS_Store, *.tmp, and unpacked Office
 documents (a directory named `unpacked` that contains `[Content_Types].xml`, the OOXML signature).
-Dry-run by default; never touches the backup dir, node_modules or .git; never follows or deletes symlinks.
+Dry-run by default; never touches the backup dir, the runtime copy (.jobsearch), node_modules or .git; never follows or deletes symlinks.
 
 Usage:
     python3 scripts/cleanup.py [--workspace DIR]              # dry-run
@@ -23,7 +23,7 @@ FILE_SUFFIXES = (".tmp",)
 FILE_PREFIXES = (".~lock.",)       # LibreOffice stale lock files
 DIR_NAMES = {"unpacked"}           # candidate names; also needs the OOXML signature below
 OOXML_MARKER = "[Content_Types].xml"
-SKIP_DIRS = {"node_modules", ".git", ".venv", "__pycache__"}
+SKIP_DIRS = {"node_modules", ".git", ".venv", "__pycache__", ".jobsearch"}
 
 
 def find_targets(workspace: Path, backup_dir: str):

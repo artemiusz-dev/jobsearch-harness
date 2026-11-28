@@ -44,6 +44,14 @@ def test_creates_valid_workspace(tmp_path):
     assert "CV structure OK" in r.stdout
 
 
+def test_init_installs_the_runtime_copy(tmp_path):
+    t = tmp_path / "ws"
+    assert run(tmp_path, t).returncode == 0
+    for f in ["run", "VERSION", "MANIFEST.json", "scripts/tracker_add.py"]:
+        assert (t / ".jobsearch" / f).is_file(), f
+    assert ".jobsearch/" in (t / ".gitignore").read_text()
+
+
 def test_tracker_has_expected_headers(tmp_path):
     import openpyxl
     t = tmp_path / "ws"

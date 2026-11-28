@@ -11,6 +11,8 @@ pipeline.md
 rejection-analysis.md
 applications-tracker*.xlsx
 _backup/
+# runtime copy of the plugin scripts (see the plugin's docs/runtime.md)
+.jobsearch/
 company_research/
 upskill/
 linkedin-*

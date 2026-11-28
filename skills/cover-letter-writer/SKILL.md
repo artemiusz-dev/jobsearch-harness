@@ -5,7 +5,9 @@ description: "Writes targeted cover letters (motivation letters) for specific jo
 
 # Cover Letter Writer
 
-Writes a concise, targeted cover letter for a specific application. Every sentence earns its place: no filler, no generic phrasing, no corporate cliches. The letter works for three audiences: the hiring manager skimming in 30 seconds, the AI screening tool scanning for keywords, and the recruiter deciding whether to forward it. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/jobprofile.py --workspace . --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+Writes a concise, targeted cover letter for a specific application. Every sentence earns its place: no filler, no generic phrasing, no corporate cliches. The letter works for three audiences: the hiring manager skimming in 30 seconds, the AI screening tool scanning for keywords, and the recruiter deciding whether to forward it. `$P` means a field of the workspace's `profile.yaml`. Read it merged with the role and market presets, not as the raw file: run `sh .jobsearch/run jobprofile --json` once and use that output (preset values such as `avoid_company_types` and `scoring.depth_risk_keywords` are not in the raw `profile.yaml`).
+
+**Running scripts:** `sh .jobsearch/run <script>` from the workspace root. Before the first call, do the bootstrap in `${CLAUDE_PLUGIN_ROOT}/docs/runtime.md`: the copy in `.jobsearch/` runs next to the data (in a linked cloud session through `device_bash`). Never write replacement scripts.
 
 ## Context
 
@@ -103,7 +105,7 @@ Check the letter against the JD's critical keywords: key technologies appear nat
 The letter is built from the `letter` section of the company folder's spec, not from a per-company script. Do not create `gen_cover_letter_*` scripts.
 
 1. Add or update the `letter` section in `<company-folder>/spec.json`: `paragraphs` (one string each), `re` ("Re: Role - Company"), `salutation`, `date`, `closing`, optional `max_chars`. Set `headline` to the title line of the submitted CV when the spec has no `cv` section. Format: `docs/build-application.md`. Name and contact come from the base CV, so the email stays correct.
-2. Build and verify: `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/build_application.py <folder> --letter --verify --workspace .`. It produces .docx and PDF (LibreOffice required), checks the PDF is one page and runs the layout check. In Short Mode the build fails if the body exceeds `max_chars`.
+2. Build and verify: `sh .jobsearch/run build_application <folder> --letter --verify`. It produces .docx and PDF (LibreOffice required), checks the PDF is one page and runs the layout check. In Short Mode the build fails if the body exceeds `max_chars`.
 3. Run the Draft Review Pass from `docs/cv-letter-quality.md` (fresh-context reviewer, one revision), then fix by editing the spec and rebuilding with `--force` (drafts only, never submitted files).
 4. If the portal has free-text fields (self-introduction, project entries, a pitch under a character limit, a motivation question), offer to draft them per `application-forms.md`. Required fields are drafted even when no cover letter was requested.
 
@@ -115,7 +117,7 @@ The letter is built from the `letter` section of the company folder's spec, not 
 
 1. Outputs are in the company folder, named by `$P.identity.output_name_pattern` with kind `Cover-Letter` (`.docx` and `.pdf`).
 2. If a tracker row exists, no status change is needed (the letter is part of the in-progress phase (`$P.tracker.status_roles.in_progress`)).
-3. Run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/cleanup.py --workspace .` (dry run first) if LibreOffice left lock or temp files.
+3. Run `sh .jobsearch/run cleanup` (dry run first) if LibreOffice left lock or temp files.
 
 ## Important Principles
 

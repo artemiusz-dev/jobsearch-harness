@@ -29,7 +29,7 @@ Typical mechanism:
 ## Default assumptions
 - **B2B-only ranges:** calculate both own-JDG and EOR net, show the higher as primary and the other as fallback. EOR needs employer confirmation; own JDG does not.
 - **UoP ranges:** assume KUP is available unless stated otherwise; show the KUP-based net as primary and "without KUP: ~X" as fallback; flag KUP as unconfirmed if the JD does not state it.
-- Run `python3 <plugin>/scripts/netcalc.py --workspace . <gross> --structure jdg|eor|uop` for the formula-based structures and the UoP reference points.
+- Run `sh .jobsearch/run netcalc <gross> --structure jdg|eor|uop` for the formula-based structures and the UoP reference points.
 
 ## When analyzing JDs and salary ranges
 1. Identify the structure (UoP, B2B, EOR) from the JD.
