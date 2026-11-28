@@ -113,20 +113,30 @@ def _profile_dir():
 
 
 def to_pdf(docx_path, outdir, timeout=SOFFICE_TIMEOUT):
+    """Convert in a local temporary folder and copy the PDF into outdir. The data folder may refuse deletion
+    (a linked cloud session), so nothing there is required to be removed and LibreOffice never works in it."""
     pdf = os.path.join(outdir, os.path.basename(docx_path)[:-5] + '.pdf')
-    if os.path.exists(pdf):
-        os.remove(pdf)            # never mistake an earlier build for this one
-    cmd = [find_soffice() or 'soffice', f'-env:UserInstallation={Path(_profile_dir()).as_uri()}', '--headless',
-           '--convert-to', 'pdf', '--outdir', outdir, docx_path]
     try:
-        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
-    except FileNotFoundError:
-        raise RuntimeError('LibreOffice `soffice` not found (checked $SOFFICE, PATH and the usual install folders); install LibreOffice to build PDFs') from None
-    except subprocess.TimeoutExpired:
-        raise RuntimeError(f'soffice did not finish within {timeout}s converting {docx_path}') from None
-    if r.returncode != 0 or not os.path.exists(pdf):
-        detail = (r.stderr or r.stdout or '').strip()[:500]
-        raise RuntimeError(f'PDF conversion failed (exit {r.returncode}) for {docx_path}: {detail}')
+        os.remove(pdf)            # never mistake an earlier build for this one
+    except OSError:
+        pass                      # absent, or deletion refused: a failed conversion still raises below
+    with tempfile.TemporaryDirectory(prefix='jobsearch-pdf-') as tmp:
+        source = os.path.join(tmp, os.path.basename(docx_path))
+        shutil.copyfile(docx_path, source)
+        built = source[:-5] + '.pdf'
+        cmd = [find_soffice() or 'soffice', f'-env:UserInstallation={Path(_profile_dir()).as_uri()}', '--headless',
+               '--convert-to', 'pdf', '--outdir', tmp, source]
+        try:
+            r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+        except FileNotFoundError:
+            raise RuntimeError('LibreOffice `soffice` not found (checked $SOFFICE, PATH and the usual install folders); '
+                               'install LibreOffice to build PDFs') from None
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f'soffice did not finish within {timeout}s converting {docx_path}') from None
+        if r.returncode != 0 or not os.path.exists(built):
+            detail = (r.stderr or r.stdout or '').strip()[:500]
+            raise RuntimeError(f'PDF conversion failed (exit {r.returncode}) for {docx_path}: {detail}')
+        shutil.copyfile(built, pdf)
     return pdf
 
 
