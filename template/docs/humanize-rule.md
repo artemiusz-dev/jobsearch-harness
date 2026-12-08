@@ -4,7 +4,7 @@ Applies to: cover letters, application form answers (see `application-forms.md`)
 
 **Goal:** output must read as written by a real, experienced practitioner, not by an AI. Hiring managers and recruiters increasingly detect AI-generated text by its cadence, word choice and sentence structure, and detected AI text lowers credibility and response rates.
 
-Add your own entries (other languages, patterns you personally never use) at the bottom of each list. The `human-text` skill reads this file and treats it as an extension of its defaults.
+Add your own entries (other languages, patterns you personally never use) at the bottom of each list. If the standalone `human-text` skill is installed (it is not part of this plugin), apply it too; this file and the profile's `style` section take precedence over its defaults.
 
 ## Banned phrases and patterns
 **The phrase list lives in one place: `style.banned_phrases` in `profile.yaml`** (global) and `style.channel_banned_phrases` (per channel: dm, recruiter_reply, letter, form_answer). Run `sh .jobsearch/run jobprofile --json` to see it. Edit the list there, not here; `check_dm.py` and the builders read it from the profile.

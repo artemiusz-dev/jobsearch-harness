@@ -89,7 +89,7 @@ def test_marketplace_never_disagrees_with_plugin_version():
 STATUS_LITERAL = re.compile(r"`(" + "|".join(re.escape(s["name"]) for s in jp.DEFAULT_STATUSES) + r")`")
 NUMBER_LIMIT = re.compile(r"\b\d+(?:-\d+)?\+? ?(?:days?|words|characters|chars)\b|\b\d[\d,]* (?:words|characters)\b")
 # a skill may describe a procedure in numbers when it is not a personal limit (none today); list exceptions explicitly
-LITERAL_EXCEPTIONS = {"human-text", "interview-material-reviewer", "interview-drillbook"}
+LITERAL_EXCEPTIONS = {"interview-material-reviewer", "interview-drillbook"}
 
 
 @pytest.mark.parametrize("path", SKILLS, ids=lambda p: p.parent.name)
