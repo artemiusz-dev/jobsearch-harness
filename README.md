@@ -25,7 +25,7 @@ flowchart LR
 | Apply | `cv-tailor`, `cover-letter-writer` | Builds the CV and letter from `spec.json`, verifies PDFs, never overwrites submitted files |
 | Track | `followup-tracker`, `recruiter-responder` | Overdue follow-ups, recruiter replies |
 | Prepare | `interview-prep`, `interview-drillbook`, `interview-material-reviewer` | Company prep, study book, factual review |
-| Support | `human-text`, `save-context` | Natural-sounding text, persisting what you learn |
+| Support | `save-context` | Persists what you learn into the right workspace file |
 
 ## Quickstart
 

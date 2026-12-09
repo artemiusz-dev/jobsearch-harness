@@ -2,7 +2,7 @@
 
 A third artifact next to the CV and the cover letter. Many portals (Workday, Greenhouse, Lever, SmartRecruiters, company forms) ask for text typed into a box with a limit and no formatting. Adapted from the "application forms" idea in github.com/MadsLorentzen/ai-job-search (MIT; see THIRD_PARTY_LICENSES.md), rewritten for this workspace.
 
-Applies the **Humanize Output Rule** (`docs/humanize-rule.md`) and the human-text skill. Short dash `-` only. Cover letters are NOT written unless asked, but form fields the portal requires are always answered.
+Applies the **Humanize Output Rule** (`docs/humanize-rule.md`) and, when installed, the standalone human-text skill (this file and the profile win). Short dash `-` only. Cover letters are NOT written unless asked, but form fields the portal requires are always answered.
 
 ## When to use
 
