@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- The bundled `human-text` skill is removed: it now lives as a standalone skill, installable without this plugin and without the same name clashing. Workspace voice rules still come from `style` in `profile.yaml` and `docs/humanize-rule.md`; the standalone skill is applied on top when installed. README, template and drift tests updated.
+
 ## 1.1.0 - 2026-11-28
 - Scripts run from a runtime copy inside the workspace (`.jobsearch/`, written by the new `scripts/vendor.py` and by `init-workspace`) as `sh .jobsearch/run <script>`, so they work next to the data in the desktop app, the CLI and cloud sessions linked to the computer. `docs/runtime.md` describes the bootstrap. The copy is upgraded only by a newer version, never over local edits, and nothing is deleted.
 - PDF conversion happens in a temporary folder and the result is copied over: rebuilds work where the data folder refuses deletion, and LibreOffice leaves no lock files next to the data.
