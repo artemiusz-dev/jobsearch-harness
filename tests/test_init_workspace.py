@@ -37,7 +37,7 @@ def test_creates_valid_workspace(tmp_path):
     for f in ["CLAUDE.md", "docs/scoring-rubric.md", "docs/salary-rules.md", "knowledge-base.md",
               "interview-kb-hard-skills.md", "interview-kb-soft-skills.md", "pipeline.md",
               "application-forms.md", "_template.md", "cv_base/README.md", "cv_base/base_cv.docx",
-              "applications-tracker.xlsx", ".gitignore"]:
+              "applications-tracker.xlsx", ".gitignore", ".save-context.yaml"]:
         assert (t / f).exists(), f
     assert not list(t.rglob("*.skeleton.md"))
     assert "Poland market pack" in (t / "docs" / "salary-rules.md").read_text()
