@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## 1.2.0 - 2026-12-28
 - The privacy audit and the pre-commit hook accept one more commit identity, stored as a hash. The same address inside a file still fails the audit.
 - The bundled `save-context` skill is removed: it now lives in the standalone [artemio-skills](https://github.com/artemiusz-dev/skills) plugin. New workspaces get a `.save-context.yaml` that routes career facts, gaps, interview questions and form answers to the same files as before. Existing workspaces: copy `template/.save-context.yaml` to the workspace root.
 - The bundled `human-text` skill is removed: it now lives as a standalone skill, installable without this plugin and without the same name clashing. Workspace voice rules still come from `style` in `profile.yaml` and `docs/humanize-rule.md`; the standalone skill is applied on top when installed. README, template and drift tests updated.
