@@ -1,6 +1,9 @@
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
+
+import privacy_audit
 
 SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "privacy_audit.py"
 
@@ -48,6 +51,29 @@ def test_flags_non_noreply_author(tmp_path):
     r = make_repo(tmp_path, email="jane" + "@realmail.net")
     commit(r, "a.md", "hello\n")
     assert "noreply" in run(r).stdout
+
+
+def test_hashed_identity_passes_in_commit_metadata_only(tmp_path, monkeypatch):
+    email = "jane" + "@realmail.net"
+    monkeypatch.setattr(privacy_audit, "ALLOWED_IDENTITY_SHA256", {hashlib.sha256(email.encode()).hexdigest()})
+    r = make_repo(tmp_path, email=email)
+    commit(r, "a.md", "hello\n")
+    deny = tmp_path / "deny.txt"
+    deny.write_text("realmail\n")
+    assert privacy_audit.audit(r, None) == [] and privacy_audit.audit(r, deny) == []
+    commit(r, "a.md", f"mail me: {email}\n")
+    assert privacy_audit.audit(r, None) == ["a.md:1: non-placeholder email domain 'realmail.net'"]
+    sh(r, "config", "user.email", "x" + email)
+    commit(r, "a.md", "hello\n")
+    assert any("commit identity" in p for p in privacy_audit.audit(r, None))
+
+
+def test_denylist_still_checks_other_identities(tmp_path):
+    r = make_repo(tmp_path, email="secretco@users.noreply.github.com")
+    commit(r, "a.md", "hello\n")
+    deny = tmp_path / "deny.txt"
+    deny.write_text("secretco\n")
+    assert any("git history" in p for p in privacy_audit.audit(r, deny))
 
 
 def test_denylist_checks_content_names_and_history(tmp_path):

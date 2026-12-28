@@ -49,7 +49,7 @@ git push origin main && git push origin vX.Y.Z   # or add --push
 2. Privacy audit passes: `.venv/bin/python scripts/privacy_audit.py`. If you keep a personal denylist, run it with `--denylist <file outside the repo>`; never add that file here.
 3. New behavior has a test; new profile fields are in `config/profile.schema.json` with a default where one makes sense, and described in the README or the relevant doc.
 4. Use a short dash `-` in generated-text rules and docs, not an em dash.
-5. Commits use a noreply email. Check with `git log --format='%an <%ae>'`.
+5. Commits use a noreply email (the one exception is stored as a hash in `scripts/privacy_audit.py`). Check with `git log --format='%an <%ae>'`.
 
 ## Adding a role or market preset
 

@@ -19,12 +19,12 @@ fi
 fail=0
 python3 scripts/privacy_audit.py "${args[@]+"${args[@]}"}" >&2 || fail=1
 
-# The author identity of the commit being made must be a noreply address.
+# The author identity of the commit being made must be a noreply address or the one the audit allows by hash.
 email=$(git config user.email || true)
-case "$email" in
-  *@users.noreply.github.com|noreply@github.com) ;;
-  *) echo "pre-commit: user.email must be a noreply address (got: ${email:-unset})" >&2; fail=1 ;;
-esac
+if ! python3 -c 'import sys; sys.path.insert(0, "scripts"); import privacy_audit
+sys.exit(not privacy_audit.identity_allowed(sys.argv[1]))' "$email"; then
+  echo "pre-commit: user.email must be a noreply address (got: ${email:-unset})" >&2; fail=1
+fi
 
 # Lint only the staged Python files (config: ruff.toml). Skipped with a note when ruff is not installed;
 # CI runs ruff on everything. Run scripts/dev_setup.py to install it.

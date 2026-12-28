@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The privacy audit and the pre-commit hook accept one more commit identity, stored as a hash. The same address inside a file still fails the audit.
 - The bundled `human-text` skill is removed: it now lives as a standalone skill, installable without this plugin and without the same name clashing. Workspace voice rules still come from `style` in `profile.yaml` and `docs/humanize-rule.md`; the standalone skill is applied on top when installed. README, template and drift tests updated.
 
 ## 1.1.0 - 2026-11-28

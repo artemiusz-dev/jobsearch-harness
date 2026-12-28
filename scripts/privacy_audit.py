@@ -6,7 +6,7 @@ index), not unstaged working-tree edits:
   - forbidden file types tracked (office files, archives, env files, caches) outside tests/fixtures/
   - email addresses other than documented placeholders; phone-number-like strings; absolute home paths
   - inside tracked Office documents (docx/xlsx/pptx): their XML text and the author fields in docProps
-  - commit authors/committers that are not noreply addresses
+  - commit authors/committers that are not noreply addresses (one allowed address is stored as a hash)
   - OPTIONAL: your private denylist (one regex per line; blank lines and # comments ignored), via
     --denylist FILE or $JOBSEARCH_DENYLIST, checked in file names, file contents (including Office
     document XML) and the full git history. The denylist file must live OUTSIDE the repository and is
@@ -18,6 +18,7 @@ Exit code 1 on any finding or error.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import os
 import re
@@ -40,11 +41,28 @@ ALLOWED_DOC_AUTHORS = {"", "Example Author", "python-docx", "openpyxl", "python-
 DOC_AUTHOR_FIELDS = re.compile(r"<(?:dc:creator|cp:lastModifiedBy)>([^<]*)</(?:dc:creator|cp:lastModifiedBy)>")
 ALLOWED_IDENTITY_SUFFIX = "@users.noreply.github.com"
 ALLOWED_IDENTITIES = {"noreply@github.com"}           # commits GitHub itself creates (web merges, PR merge refs)
+# SHA-256 of the lower-cased address the owner chose to allow in commit metadata. Only author and committer
+# fields are compared with it: the same address inside a file is still reported.
+ALLOWED_IDENTITY_SHA256 = {"831921a0e48dff760b4ce5e6b042244c1bc4d049edd67480cdad5cb2c661314c"}
 SKIP_CONTENT = {"scripts/privacy_audit.py"}           # this file defines the patterns
 
 
 class AuditError(Exception):
     pass
+
+
+def hash_allowed(email: str) -> bool:
+    return hashlib.sha256(email.lower().encode("utf-8")).hexdigest() in ALLOWED_IDENTITY_SHA256
+
+
+def identity_allowed(email: str) -> bool:
+    """True when the address may appear as a commit author or committer."""
+    return email.endswith(ALLOWED_IDENTITY_SUFFIX) or email in ALLOWED_IDENTITIES or hash_allowed(email)
+
+
+def identity_email(part: str) -> str:
+    m = re.search(r"<([^>]*)>", part)
+    return m.group(1) if m else ""
 
 
 def git(repo: Path, *args: str, binary: bool = False):
@@ -140,14 +158,14 @@ def audit(repo: Path, denylist: Path | None) -> list[str]:
     identities = git(repo, "log", "--all", "--format=%an <%ae>|%cn <%ce>").splitlines() if has_commits else []
     for who in sorted(set(identities)):
         for part in who.split("|"):
-            m = re.search(r"<([^>]*)>", part)
-            email = m.group(1) if m else ""
-            if not (email.endswith(ALLOWED_IDENTITY_SUFFIX) or email in ALLOWED_IDENTITIES):
+            if not identity_allowed(identity_email(part)):
                 problems.append(f"commit identity is not a noreply address: {part}")
 
     if deny and has_commits:
-        hist = git(repo, "log", "--all", "-p", "--format=%an %ae %cn %ce%n%B")
-        for n, line in enumerate(hist.splitlines(), 1):
+        # the identity allowed by hash is public by choice; every other one is checked like the messages and diffs
+        people = [p for who in identities for p in who.split("|") if not hash_allowed(identity_email(p))]
+        hist = git(repo, "log", "--all", "-p", "--format=%B")
+        for n, line in enumerate(people + hist.splitlines(), 1):
             if deny.search(line):
                 problems.append(f"private term in git history (output line {n})")
                 break
