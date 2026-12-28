@@ -25,7 +25,6 @@ flowchart LR
 | Apply | `cv-tailor`, `cover-letter-writer` | Builds the CV and letter from `spec.json`, verifies PDFs, never overwrites submitted files |
 | Track | `followup-tracker`, `recruiter-responder` | Overdue follow-ups, recruiter replies |
 | Prepare | `interview-prep`, `interview-drillbook`, `interview-material-reviewer` | Company prep, study book, factual review |
-| Support | `save-context` | Persists what you learn into the right workspace file |
 
 ## Quickstart
 
@@ -39,6 +38,13 @@ Install it as a Claude Code plugin (this repo is its own marketplace):
 ```
 /plugin marketplace add <path-or-url-of-this-repo>
 /plugin install jobsearch-harness
+```
+
+Optional: `save-context` (keeps what you learn in the workspace files) and `human-text` live in a separate plugin:
+
+```
+/plugin marketplace add artemiusz-dev/skills
+/plugin install artemio-skills
 ```
 
 Then, in a new empty folder outside this repository, ask Claude to run the **init-workspace** skill. It asks for your role, market, accepted locations, compensation floor and ask, languages and base CV, then creates the workspace. Validate it any time:

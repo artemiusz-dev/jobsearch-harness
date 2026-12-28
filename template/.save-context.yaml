@@ -1,0 +1,48 @@
+# Routing for the save-context skill (artemio-skills plugin). Paths and rules only, no personal data.
+version: 1
+rules_file: docs/kb-update-rules.md
+sources_of_truth: [CLAUDE.md, docs/, profile.yaml, knowledge-base.md]
+backup: { dir: _backup, before_editing: [CLAUDE.md] }
+
+routes:
+  - id: rule
+    to: docs/
+    also: ["CLAUDE.md: if it has a summary of this rule, or the rule is small and always needed"]
+  - id: profile
+    to: memory
+    also: ["profile.yaml: if it is an operational fact (salary floor, locations, languages)"]
+  - id: availability
+    what: A change in employment, availability, notice period or work authorization
+    to: "knowledge-base.md > Personal and logistics"
+    also: ["profile.yaml: any field that encodes it"]
+  - id: career-fact
+    what: A confirmed achievement, metric, project outcome or skill
+    to: knowledge-base.md
+  - id: star-story
+    what: A new STAR story
+    to: "knowledge-base.md > STAR stories"
+    also: ["interview-kb-soft-skills.md: the short spoken version only, never a copy of the full story"]
+  - id: tailoring-pattern
+    what: A CV tailoring pattern that proved to work
+    to: "knowledge-base.md > Tailoring patterns"
+  - id: gap
+    what: A skill gap confirmed by an interview, a rejection or self-assessment
+    to: "knowledge-base.md > Gaps"
+    also: ["interview-kb-hard-skills.md > Known Gaps: a row with priority, status and action"]
+  - id: technical-qa
+    what: A technical question from a real interview
+    to: interview-kb-hard-skills.md
+  - id: behavioral-qa
+    what: A behavioral or HR question from a real interview
+    to: interview-kb-soft-skills.md
+  - id: form-answer
+    what: An answer written for an application form, including salary and motivation questions
+    to: "<company-folder>/analysis.md > Application Form Answers"
+    create: true
+    also: ["knowledge-base.md > Common questions: only a reusable answer, never a company-specific why-this-company one"]
+
+health:
+  CLAUDE.md: { max_kb: 25 }
+
+never_save:
+  - CV or letter text that was submitted (the company folder's spec.json is the record)
