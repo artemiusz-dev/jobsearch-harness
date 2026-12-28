@@ -21,7 +21,7 @@ The hooks in `.githooks` are fail-closed:
 
 - `pre-commit`: privacy audit of what is staged (plus your private denylist if you keep one at `~/.config/jobsearch-private/denylist.txt` or `$JOBSEARCH_DENYLIST`; optional), noreply author email, `ruff` on the staged Python files.
 - `commit-msg`: subject must be `type(scope): subject` (types `feat fix docs test chore refactor perf build ci revert`, scope required, `!` marks a breaking change; Merge, Revert, fixup! and squash! are exempt), at most 72 characters; no home paths, real emails, phone numbers or denylist terms in the message.
-- `pre-push`: `ruff`, the full test suite and the full-history privacy audit, the same gates as CI; pushing `main` is blocked unless the `plugin.json` version has a `v<version>` tag.
+- `pre-push`: `ruff`, the full test suite and the full-history privacy audit, the same gates as CI.
 
 ```bash
 .venv/bin/python -m pytest
@@ -34,14 +34,25 @@ LibreOffice is optional; PDF-building tests are skipped without it.
 
 Commit subjects read `type(scope): subject`. Common scopes: `build`, `hooks`, `skills`, `presets`, `profile`, `tracker`, `cv`, `dm`, `docs`, `ci`, `deps`, `release`. Example: `fix(build): keep the DOCX when soffice is missing`.
 
-Every released version is tagged. Write the `## X.Y.Z - YYYY-MM-DD` section in `CHANGELOG.md` with the work, commit it, then run:
+## Releasing
 
-```bash
-python3 scripts/release.py --bump patch      # or minor / major, or an explicit X.Y.Z
-git push origin main && git push origin vX.Y.Z   # or add --push
-```
+A release happens in the pull request that makes the change; nobody runs anything after the merge. The
+scheme is shared by all repositories and described in
+[release-kit](https://github.com/artemiusz-dev/release-kit); `release.json` holds this repository's settings.
 
-`release.py` checks the tree, branch and changelog, runs the gates, writes the version into `.claude-plugin/plugin.json`, commits `chore(release): vX.Y.Z` and creates the annotated tag. CI verifies that a pushed tag matches `plugin.json` and the changelog.
+1. A PR that changes what the plugin ships (`shipped` in `release.json`) bumps the version:
+
+   ```bash
+   npx --yes --allow-git=root github:artemiusz-dev/release-kit#v1.0.1 --prepare patch   # or minor / major / X.Y.Z
+   ```
+
+   Describe the change under the new heading in `CHANGELOG.md` and commit everything with the work.
+2. The `version` check on the PR fails when shipped files changed without a new version. A PR that changes
+   only docs, tests or CI keeps the version and gets no tag.
+3. When the PR reaches `main` and the other checks are green, the `release` job tags it `vX.Y.Z` and
+   publishes a GitHub release with the CHANGELOG section as its notes.
+
+A direct commit to `main` follows the same rule: it carries its own version.
 
 ## Before you open a PR
 

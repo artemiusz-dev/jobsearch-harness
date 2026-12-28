@@ -1,0 +1,22 @@
+{
+  "name": "jobsearch-harness",
+  "versionFiles": [
+    ".claude-plugin/plugin.json"
+  ],
+  "shipped": [
+    "skills/**",
+    "scripts/**",
+    "config/**",
+    "presets/**",
+    "template/**",
+    "docs/runtime.md",
+    "docs/adapters.md",
+    "requirements.txt",
+    ".claude-plugin/**"
+  ],
+  "notShipped": [
+    "scripts/check_commit_msg.py",
+    "scripts/dev_setup.py",
+    "scripts/privacy_audit.py"
+  ]
+}
