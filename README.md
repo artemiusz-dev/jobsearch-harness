@@ -36,8 +36,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Install it as a Claude Code plugin (this repo is its own marketplace):
 
 ```
-/plugin marketplace add <path-or-url-of-this-repo>
-/plugin install jobsearch-harness
+/plugin install jobsearch-harness --marketplace artemiusz-dev/jobsearch-harness
 ```
 
 Optional: `save-context` (keeps what you learn in the workspace files) and `human-text` live in a separate plugin:
@@ -103,6 +102,14 @@ In a workspace the scripts run from its own copy, `sh .jobsearch/run <script>`, 
 .venv/bin/python -m pytest
 .venv/bin/python scripts/privacy_audit.py
 ```
+
+`evals/` holds six cases for `claude plugin eval`: a language the profile does not list, unclear work rights, a closed posting, instructions hidden in a posting, the salary floor in a recruiter reply, and a scan with no board connected. The run needs a signed-in CLI and spends its usage limits, so CI only checks that the cases are well formed:
+
+```bash
+claude plugin eval . --scaffold --ablation none --model sonnet --max-cost-usd 5 --no-publish
+```
+
+The threshold is the default, 1.0: every case must pass. On 2026-12-29 (Sonnet, one run per case) all six passed with the plugin and four of six without it, so `closed-posting` and `work-rights-ambiguity` show what the plugin adds and the other four guard against regressions.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed MIT; third-party attributions in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 

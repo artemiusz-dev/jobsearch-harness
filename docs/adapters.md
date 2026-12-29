@@ -20,7 +20,7 @@ An adapter exposes two tools. Names are up to the adapter. The scanner resolves 
 
 1. `boards[].tools.search` and `tools.details`, when set (exact tool names, with or without the `mcp__<server>__` prefix).
 2. Among the tools of the MCP server named by `adapter`, the one whose name contains `search` (the search tool) and the one containing `details` or `get_` (the details tool). Real servers name them differently (`justjoinit_search_jobs`, `nfj_search_jobs`, `pracuj_get_offer`), so a bare prefix is not enough when a server has several candidates: set `tools` then.
-3. If nothing resolves, the board is reported as "adapter unavailable: <adapter>" in the scan summary and skipped. This is not an error.
+3. If nothing resolves, the board is skipped. The scan names it before the first search, with the reason, and again in the summary as "adapter unavailable: <adapter>". This is not an error. A board with a search tool but no details tool is searched, and its rows are marked "partial data".
 
 ### search
 
