@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.2.1 - 2026-12-28
+
+- Releases follow the scheme shared with other repositories, [release-kit](https://github.com/artemiusz-dev/release-kit): a pull request carries its version, CI tags it on `main` and publishes a GitHub release. `scripts/release.py` is removed, and `pre-push` no longer asks for a tag before `main` is pushed.
+
 ## 1.2.0 - 2026-12-28
 - The privacy audit and the pre-commit hook accept one more commit identity, stored as a hash. The same address inside a file still fails the audit.
 - The bundled `save-context` skill is removed: it now lives in the standalone [artemio-skills](https://github.com/artemiusz-dev/skills) plugin. New workspaces get a `.save-context.yaml` that routes career facts, gaps, interview questions and form answers to the same files as before. Existing workspaces: copy `template/.save-context.yaml` to the workspace root.

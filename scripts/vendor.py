@@ -20,7 +20,7 @@ from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parent.parent
 RUNTIME_DIR = ".jobsearch"
-DEV_ONLY = {"check_commit_msg.py", "dev_setup.py", "init_workspace.py", "privacy_audit.py", "release.py"}
+DEV_ONLY = {"check_commit_msg.py", "dev_setup.py", "init_workspace.py", "privacy_audit.py"}
 EXTRA_FILES = ("requirements.txt", "docs/runtime.md", "docs/adapters.md")
 RECORDS = {"VERSION", "MANIFEST.json"}
 WRAPPER = """#!/bin/sh

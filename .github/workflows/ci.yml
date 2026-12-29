@@ -53,13 +53,33 @@ jobs:
             | tar -xz -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" detect --redact -v --exit-code=2 --log-opts="--no-merges"
 
+  version:
+    # A PR that changes shipped files must bump the version and describe it in CHANGELOG.md.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: artemiusz-dev/release-kit@v1.0.1
+
+  release:
+    # On main, once every check is green: tag the version if it is new and publish a GitHub release.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, secrets]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: artemiusz-dev/release-kit@v1.0.1
+
   tag:
-    # A pushed v* tag must match plugin.json and have a CHANGELOG section.
+    # A v* tag pushed by hand must match the version and have a CHANGELOG section.
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/release.py --verify-tag "$GITHUB_REF_NAME"
+      - uses: actions/checkout@v7
+      - uses: artemiusz-dev/release-kit@v1.0.1

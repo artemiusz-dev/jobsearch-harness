@@ -36,7 +36,7 @@ def test_bundle_contents(tmp_path):
               "config/profile.schema.json", "presets/roles/generic.yaml", "presets/markets/poland.md",
               "scripts/tracker_add.py", "scripts/lib/cvbuild.py", "scripts/vendor.py", "scripts/_deps.py"]:
         assert f in got, f
-    for dev_only in ["release.py", "privacy_audit.py", "dev_setup.py", "check_commit_msg.py", "init_workspace.py"]:
+    for dev_only in ["privacy_audit.py", "dev_setup.py", "check_commit_msg.py", "init_workspace.py"]:
         assert f"scripts/{dev_only}" not in got
     assert not [f for f in got if f.startswith(("tests/", "template/", "skills/")) or "__pycache__" in f]
     assert len(got) <= 50                                       # one device_commit_files call
