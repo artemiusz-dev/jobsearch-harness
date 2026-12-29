@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.3.0 - 2026-12-29
+
+- `job-scanner` checks the boards before it searches: it names the boards that cannot be searched in this session, with the reason and how to fix it, and stops when none is left. A board without a details tool is searched and its rows are marked "partial data".
+- `evals/` holds six cases for `claude plugin eval` (see "Development" in the README).
+- The README installs the plugin in one line.
+
 ## 1.2.1 - 2026-12-28
 
 - Releases follow the scheme shared with other repositories, [release-kit](https://github.com/artemiusz-dev/release-kit): a pull request carries its version, CI tags it on `main` and publishes a GitHub release. `scripts/release.py` is removed, and `pre-push` no longer asks for a tag before `main` is pushed.

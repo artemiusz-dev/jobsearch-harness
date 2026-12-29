@@ -22,8 +22,9 @@ In the rest of this skill, `$P` means a field of `profile.yaml`. Read it merged 
 
 ## Workflow Overview
 
+0. **Check boards** - find out which boards can be searched in this session, and say it first
 1. **Check tracker** - load current applications to avoid resurfacing roles already tracked
-2. **Search all boards** - query every enabled board in `$P.boards`
+2. **Search all boards** - query every board that passed the check
 3. **Deduplicate** - merge results that appear on several boards
 4. **Fetch details** - full JD text per unique role
 5. **Liveness + quick assessment** - confirm each posting is open, then a lightweight fit check
@@ -31,6 +32,21 @@ In the rest of this skill, `$P` means a field of `profile.yaml`. Read it merged 
 7. **Full analysis** - run the jd-analyzer on High and Medium priority roles
 8. **Update tracker** - add Apply / Apply-with-caveats results with the default new status
 9. **Warm path check** - look for a referral or recruiter connection before CV tailoring
+
+---
+
+## Step 0: Check the Boards
+
+Do this before any search, so the user learns about a missing board now and not from a thin result table.
+
+1. Take every entry of `$P.boards` that is not `enabled: false`. None left: say that the profile has no boards, point to `docs/adapters.md`, and stop.
+2. Resolve each one to its search and details tools as `.jobsearch/docs/adapters.md` describes: the exact names in `boards[].tools` first, then the MCP server named by `adapter`. Go by the tools this session really has, not by the profile or memory. If the session loads tools on demand, search for the board's tools by name before calling them missing.
+3. Open the reply with the result, before the first search:
+   - **Ready:** the boards with both tools.
+   - **Search only:** the details tool is missing; its rows will be marked "partial data".
+   - **Unavailable:** `<board> (<adapter>)` and what was not found: the server is not connected, or the server is there but the tool named in `tools` is not (turned off in the connector settings, or renamed).
+4. Add one line on how to fix the unavailable ones: connect the server or turn the tool on, correct `adapter` / `tools` in `profile.yaml`, or set `enabled: false` for a board that is gone. Do not edit the profile yourself unless asked.
+5. Go on with the boards that are ready, without waiting for an answer. If none is, stop here: no table, no results from memory or web search unless the user asks for that.
 
 ---
 
@@ -44,7 +60,7 @@ instead of loading old trackers into context (it ignores legal suffixes and pare
 
 ## Step 2: Search the Boards
 
-Each entry in `$P.boards` names an **adapter**: a connector or MCP tool pair that follows the contract in `.jobsearch/docs/adapters.md` (a search tool and a get-details tool). Resolve each enabled board to its tools as `docs/adapters.md` describes (`boards[].tools` first, then the MCP server named by `adapter`). Skip a board whose tools are not available in this session and report it in the summary as "adapter unavailable: <adapter>". Launch as many searches in parallel as possible.
+Each entry in `$P.boards` names an **adapter**: a connector or MCP tool pair that follows the contract in `.jobsearch/docs/adapters.md` (a search tool and a get-details tool). Use the boards and tools found in Step 0. A board that was unavailable there is not searched, and the summary repeats it as "adapter unavailable: <adapter>". Launch as many searches in parallel as possible.
 
 Build the queries from the profile, not from memory:
 
