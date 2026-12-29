@@ -15,6 +15,9 @@ flowchart LR
   E --> F[Follow-ups]
   E --> G[Interview prep]
   G --> H[Drillbook + review]
+  G --> I[Debrief]
+  I --> G
+  E --> J[Offer comparison]
 ```
 
 | Stage | Skill | What it does |
@@ -25,6 +28,7 @@ flowchart LR
 | Apply | `cv-tailor`, `cover-letter-writer` | Builds the CV and letter from `spec.json`, verifies PDFs, never overwrites submitted files |
 | Track | `followup-tracker`, `recruiter-responder` | Overdue follow-ups, recruiter replies |
 | Prepare | `interview-prep`, `interview-drillbook`, `interview-material-reviewer` | Company prep, study book, factual review |
+| After | `interview-debrief`, `offer-compare` | Questions and weak spots back into the knowledge base; offers side by side with a recommendation |
 
 ## Quickstart
 
@@ -103,13 +107,13 @@ In a workspace the scripts run from its own copy, `sh .jobsearch/run <script>`, 
 .venv/bin/python scripts/privacy_audit.py
 ```
 
-`evals/` holds six cases for `claude plugin eval`: a language the profile does not list, unclear work rights, a closed posting, instructions hidden in a posting, the salary floor in a recruiter reply, and a scan with no board connected. The run needs a signed-in CLI and spends its usage limits, so CI only checks that the cases are well formed:
+`evals/` holds cases for `claude plugin eval`: a language the profile does not list, unclear work rights, a closed posting, instructions hidden in a posting, the salary floor in a recruiter reply, a scan with no board connected, an interview debrief and a comparison of two offers. The run needs a signed-in CLI and spends its usage limits, so CI only checks that the cases are well formed:
 
 ```bash
-claude plugin eval . --scaffold --ablation none --model sonnet --max-cost-usd 5 --no-publish
+claude plugin eval . --scaffold --ablation none --allow-tools Write Edit --model sonnet --max-cost-usd 5 --no-publish
 ```
 
-The threshold is the default, 1.0: every case must pass. On 2026-12-29 (Sonnet, one run per case) all six passed with the plugin and four of six without it, so `closed-posting` and `work-rights-ambiguity` show what the plugin adds and the other four guard against regressions.
+The threshold is the default, 1.0: every case must pass. On 2026-12-29 (Sonnet, one run per case) the first six cases all passed with the plugin and four of six without it, so `closed-posting` and `work-rights-ambiguity` show what the plugin adds and the other four guard against regressions.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed MIT; third-party attributions in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 

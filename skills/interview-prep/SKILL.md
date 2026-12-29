@@ -41,6 +41,9 @@ Read, in order:
 2. The knowledge base sections on achievements, skills depth, STAR stories and tailoring patterns
 3. `interview-kb-soft-skills.md`
 4. `interview-kb-hard-skills.md`
+5. `<company-folder>/interview-debrief-*.md` from earlier rounds, and debriefs in other company folders that share a topic with this role
+
+Questions already asked at this company and feedback from earlier rounds come first in the package, then open rows of the Known Gaps table.
 
 Extract: must-have and nice-to-have requirements; strong matches, partial matches and gaps from the analysis; the tailoring pattern that applies (one of the patterns in the knowledge base); known gaps from the hard-skills KB to flag as risk areas.
 
