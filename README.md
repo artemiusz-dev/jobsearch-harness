@@ -109,6 +109,8 @@ In a workspace the scripts run from its own copy, `sh .jobsearch/run <script>`, 
 claude plugin eval . --scaffold --ablation none --model sonnet --max-cost-usd 5 --no-publish
 ```
 
+The threshold is the default, 1.0: every case must pass. On 2026-12-29 (Sonnet, one run per case) all six passed with the plugin and four of six without it, so `closed-posting` and `work-rights-ambiguity` show what the plugin adds and the other four guard against regressions.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed MIT; third-party attributions in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## Where personal rules live
