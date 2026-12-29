@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.4.0 - 2026-12-29
+
+- New skill `interview-debrief`: the questions, weak spots and next step of an interview go to the interview knowledge base and the tracker. `interview-prep` reads earlier debriefs.
+- New skill `offer-compare`: offers side by side by estimated net, contract type and terms, with one recommendation.
+
 ## 1.3.0 - 2026-12-29
 
 - `job-scanner` checks the boards before it searches: it names the boards that cannot be searched in this session, with the reason and how to fix it, and stops when none is left. A board without a details tool is searched and its rows are marked "partial data".
