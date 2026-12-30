@@ -4,7 +4,8 @@ A Claude Code plugin: a job-search pipeline configured through `profile.yaml` an
 what a user's workspace gets; this file is for working on the plugin, and lives in `.claude/` because the validator
 rejects a `CLAUDE.md` at a plugin root.
 
-- No personal data, ever: fictional fixtures only (CONTRIBUTING.md). `scripts/privacy_audit.py` checks the history.
+- No personal data, ever: fictional fixtures only (CONTRIBUTING.md). `scripts/privacy_audit.py` checks the tracked files and
+  the commit identities.
 - `.venv/bin/python -m pytest` and `.venv/bin/ruff check scripts tests` must pass, on Python 3.9 as well.
 - A change under a `shipped` path in `release.json` needs a version bump and a CHANGELOG section.
 - `claude plugin eval .` costs model calls; run the cases a change can affect.
