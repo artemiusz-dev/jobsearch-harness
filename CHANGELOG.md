@@ -4,7 +4,7 @@
 
 ## 1.4.1 - 2026-12-31
 
-- `followup-tracker` no longer offers another message once `followups.max_followups` follow-ups are logged: it only proposes closing the application.
+- `followup-tracker` no longer offers another message once `followups.max_followups` follow-ups to a silent application are logged: it only proposes closing it. After a reply, only the follow-ups sent since then count.
 
 ## 1.4.0 - 2026-12-29
 

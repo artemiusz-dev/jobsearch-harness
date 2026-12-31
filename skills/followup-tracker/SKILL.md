@@ -38,7 +38,7 @@ Filter to **active applications only**. Skip statuses in `$P.tracker.status_role
 Per status, take `(first, second)` from `$P.followups.by_status[<status>]`, falling back to `first_after_days` and `second_after_days`.
 
 ### Statuses in `open_for_followup` (applied, CV sent)
-**Check the limit first.** Count only the follow-ups logged since the row's latest reply or stage date. A row with `max_followups` of those gets no more drafts, however old: it is on track until `first` days have passed since the last one, then likely dead, so propose marking it withdrawn. The bullets below apply only to rows under the limit.
+**Check the limit first.** A silent application with `max_followups` follow-ups logged gets no more drafts, however old: it is on track until `first` days have passed since the last one, then likely dead, so propose marking it withdrawn. The bullets below apply only to rows under the limit.
 
 - Under `first`: on track.
 - `first` to just under `second`: follow-up due; draft a first follow-up.
@@ -48,7 +48,7 @@ Per status, take `(first, second)` from `$P.followups.by_status[<status>]`, fall
 Withdrawing is a proposal only; the user confirms any status change.
 
 ### Statuses in `replied` (screening, interview)
-Same logic with the windows from `by_status` for that status. A reply stage with no `by_status` entry uses the global windows; say so in the summary instead of inventing shorter ones. After an interview, a thank-you or status inquiry is the follow-up.
+Same logic with the windows from `by_status` for that status, except that these rows have had a reply: the limit counts only follow-ups sent after it. If the tracker does not show which came after the reply, ask the user instead of proposing withdrawal. A reply stage with no `by_status` entry uses the global windows; say so in the summary instead of inventing shorter ones. After an interview, a thank-you or status inquiry is the follow-up.
 
 ### Statuses in `in_progress` (applying, referral, analysing)
 Not messages: reminders for the user to finish, submit or ask the referrer. Flag when the row has sat longer than `first_after_days`.
