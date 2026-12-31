@@ -41,7 +41,9 @@ Per status, take `(first, second)` from `$P.followups.by_status[<status>]`, fall
 - Under `first`: on track.
 - `first` to just under `second`: follow-up due; draft a first follow-up.
 - `second` up to `stale_after_days`: overdue; draft a stronger second attempt, only if fewer than `max_followups` follow-ups are logged.
-- Beyond that, or `max_followups` reached: likely dead. Flag for the user: one last follow-up or mark withdrawn (propose only; the user confirms any status change).
+- `max_followups` reached and still silent: likely dead. Propose marking it withdrawn and draft nothing more.
+- Beyond `stale_after_days` with fewer than `max_followups` logged: likely dead. Flag for the user: one last follow-up or mark withdrawn.
+- Either way propose only; the user confirms any status change.
 
 ### Statuses in `replied` (screening, interview)
 Same logic with the windows from `by_status` for that status. A reply stage with no `by_status` entry uses the global windows; say so in the summary instead of inventing shorter ones. After an interview, a thank-you or status inquiry is the follow-up.
@@ -103,7 +105,7 @@ Stalling (your action needed):
   - [Company] - [Role] - [in_progress status] - [days] days - finish and submit
 
 Likely Dead:
-  - [Company] - [Role] - [days] days - recommend: withdraw or final follow-up
+  - [Company] - [Role] - [days] days - recommend: withdraw (final follow-up only if under max_followups)
 ```
 
 Then each drafted follow-up under its own heading: company, channel (LinkedIn/email), copy-paste-ready text.
