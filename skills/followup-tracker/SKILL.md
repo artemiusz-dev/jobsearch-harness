@@ -38,7 +38,7 @@ Filter to **active applications only**. Skip statuses in `$P.tracker.status_role
 Per status, take `(first, second)` from `$P.followups.by_status[<status>]`, falling back to `first_after_days` and `second_after_days`.
 
 ### Statuses in `open_for_followup` (applied, CV sent)
-**Check the limit first.** A row with `max_followups` logged gets no more drafts, however old: it is on track until `first` days have passed since the last one, then likely dead, so propose marking it withdrawn. The bullets below apply only to rows under the limit.
+**Check the limit first.** Count only the follow-ups logged since the row's latest reply or stage date. A row with `max_followups` of those gets no more drafts, however old: it is on track until `first` days have passed since the last one, then likely dead, so propose marking it withdrawn. The bullets below apply only to rows under the limit.
 
 - Under `first`: on track.
 - `first` to just under `second`: follow-up due; draft a first follow-up.
