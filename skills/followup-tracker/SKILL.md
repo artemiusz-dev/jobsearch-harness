@@ -38,12 +38,14 @@ Filter to **active applications only**. Skip statuses in `$P.tracker.status_role
 Per status, take `(first, second)` from `$P.followups.by_status[<status>]`, falling back to `first_after_days` and `second_after_days`.
 
 ### Statuses in `open_for_followup` (applied, CV sent)
+**Check the limit first.** A row with `max_followups` logged gets no more drafts, however old: it is on track until `first` days have passed since the last one, then likely dead, so propose marking it withdrawn. The bullets below apply only to rows under the limit.
+
 - Under `first`: on track.
 - `first` to just under `second`: follow-up due; draft a first follow-up.
-- `second` up to `stale_after_days`: overdue; draft a stronger second attempt, only if fewer than `max_followups` follow-ups are logged.
-- `max_followups` reached and still silent: likely dead. Propose marking it withdrawn and draft nothing more.
-- Beyond `stale_after_days` with fewer than `max_followups` logged: likely dead. Flag for the user: one last follow-up or mark withdrawn.
-- Either way propose only; the user confirms any status change.
+- `second` up to `stale_after_days`: overdue; draft a stronger second attempt.
+- Beyond that: likely dead. Flag for the user: one last follow-up or mark withdrawn.
+
+Withdrawing is a proposal only; the user confirms any status change.
 
 ### Statuses in `replied` (screening, interview)
 Same logic with the windows from `by_status` for that status. A reply stage with no `by_status` entry uses the global windows; say so in the summary instead of inventing shorter ones. After an interview, a thank-you or status inquiry is the follow-up.
