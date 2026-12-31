@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.4.1 - 2026-12-31
+
+- `followup-tracker` no longer offers another message once `followups.max_followups` follow-ups to a silent application are logged: it only proposes closing it. After a reply, only the follow-ups sent since then count.
+
 ## 1.4.0 - 2026-12-29
 
 - New skill `interview-debrief`: the questions, weak spots and next step of an interview go to the interview knowledge base and the tracker. `interview-prep` reads earlier debriefs.
