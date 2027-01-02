@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.5.0 - 2027-01-02
+
+- Generated files are named `First-Last-CV` and `First-Last-Cover-Letter`: the default `identity.output_name_pattern` no longer includes the company. Add `{company_slug}` to the pattern to keep it.
+- `file_name` in a spec is ignored (with a warning), so names no longer differ between applications. Build a second role at the same company with `--out-dir`.
+
 ## 1.4.1 - 2026-12-31
 
 - `followup-tracker` no longer offers another message once `followups.max_followups` follow-ups to a silent application are logged: it only proposes closing it. After a reply, only the follow-ups sent since then count.

@@ -58,6 +58,15 @@ def test_output_names_never_collide_and_validate_placeholders(workspace):
         jp.load_profile(workspace)
 
 
+def test_output_name_ignores_company_and_spec_override(workspace, capsys):
+    edit_profile(workspace, lambda d: d["identity"].pop("output_name_pattern", None))
+    prof = jp.load_profile(workspace)
+    for kind in ("CV", "Cover-Letter"):
+        name = cb._output_name(prof, {"file_name": "Alex_Example_CV_Acme"}, "acme-senior-dev-2027-01-02", kind)
+        assert name == f"Alex-Example-{kind}"
+    assert "ignored" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("full_name,expected_prefix", [
     ("Łukasz Żak", "Łukasz-Zak-"),
     ("Иван Петров", "Иван-Петров-"),
@@ -151,7 +160,7 @@ def test_em_dash_checked_in_every_spec_field_and_file_names_are_plain(workspace)
     with pytest.raises(SystemExit, match="Em dash"):
         cb._check_text(prof, *cb._strings({"letter": {"closing": f"Best {dash} Alex"}, "cv": {"keywords": [f"a{dash}b"]}}))
     for bad in ["../x", "/abs/x", "a/b", "..", ""]:
-        with pytest.raises(SystemExit, match="file_name"):
+        with pytest.raises(SystemExit, match="file name"):
             cb._safe_name(bad)
     assert cb._safe_name("Alex-Example-CV") == "Alex-Example-CV"
 
@@ -494,7 +503,7 @@ def test_overriding_statuses_with_the_default_names_needs_no_roles(workspace):
 
 def test_one_word_names_are_not_doubled(workspace):
     edit_profile(workspace, lambda d: d["identity"].__setitem__("full_name", "Madonna"))
-    assert jp.load_profile(workspace).output_stem("acme", "CV") == "Madonna-acme-CV"
+    assert jp.load_profile(workspace).output_stem("acme", "CV") == "Madonna-CV"
 
 
 def test_restyle_needs_only_the_columns_it_uses(workspace):

@@ -52,4 +52,4 @@ def test_missing_workspace_errors(tmp_path, monkeypatch):
 
 def test_output_stem(workspace):
     p = jp.load_profile(workspace)
-    assert p.output_stem("acme", "CV") == "Alex-Example-acme-CV"
+    assert p.output_stem("acme", "CV") == "Alex-Example-CV"

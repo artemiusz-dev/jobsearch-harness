@@ -87,10 +87,17 @@ def _check_text(prof, *texts):
 
 
 def _safe_name(name):
-    """A spec file_name must be a plain file stem: no directories, no traversal."""
+    """An output name must be a plain file stem: no directories, no traversal."""
     if not name or name in ('.', '..') or os.path.basename(name) != name or '\\' in name or '/' in name:
-        raise SystemExit(f'Invalid file_name {name!r}: use a plain file name without directories')
+        raise SystemExit(f'Invalid output file name {name!r}: use a plain file name without directories')
     return name
+
+
+def _output_name(prof, section, folder, kind):
+    """Output stem comes from the profile alone, so every application is named the same way."""
+    if 'file_name' in section:
+        print(f"WARNING: spec file_name {section['file_name']!r} ignored; names follow identity.output_name_pattern")
+    return _safe_name(prof.output_stem(company_slug(folder), kind))
 
 
 def company_slug(folder):
@@ -337,7 +344,7 @@ def _apply_cv(prof, c, ndrop):
 def build_cv(prof, spec, out_dir, folder, force=False, docx_only=False):
     c = spec['cv']
     _check_text(prof, *_strings(c))
-    name = _safe_name(c.get('file_name') or prof.output_stem(company_slug(folder), 'CV'))
+    name = _output_name(prof, c, folder, 'CV')
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, name + '.docx')
     guard_target(out, force)
@@ -412,7 +419,7 @@ def build_letter(prof, spec, out_dir, folder, force=False, docx_only=False):
     _run(_para(d), L.get('closing', prof['letter']['closing']), 11, DARK)
     _run(_para(d), prof['identity']['full_name'], 11, DARK, True)
     os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, _safe_name(L.get('file_name') or prof.output_stem(company_slug(folder), 'Cover-Letter')) + '.docx')
+    out = os.path.join(out_dir, _output_name(prof, L, folder, 'Cover-Letter') + '.docx')
     guard_target(out, force)
     guard_target(out[:-5] + '.pdf', force)
     d.save(out)

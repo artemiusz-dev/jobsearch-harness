@@ -304,7 +304,7 @@ class Profile:
         letter for the same company can never collide."""
         parts = self.data["identity"]["full_name"].split()
         first, last = ((parts[0], parts[-1]) if len(parts) > 1 else (parts[0], "")) if parts else ("candidate", "")
-        pattern = self.data["identity"].get("output_name_pattern") or "{first}-{last}-{company_slug}-{kind}"
+        pattern = self.data["identity"].get("output_name_pattern") or "{first}-{last}-{kind}"
         if "{kind}" not in pattern:
             pattern += "-{kind}"
         stem = pattern.format(first=_slug(first), last=_slug(last), company_slug=company_slug, kind=kind)
