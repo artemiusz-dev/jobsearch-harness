@@ -126,7 +126,7 @@
         },
         "output_name_pattern": {
           "type": "string",
-          "default": "{first}-{last}-{company_slug}-{kind}",
+          "default": "{first}-{last}-{kind}",
           "description": "File name stem for generated files. Placeholders: first, last, company_slug, kind (CV or Cover-Letter). '-{kind}' is appended if the pattern lacks it, so a CV and a letter never collide."
         },
         "contact_email_guard": {

@@ -19,7 +19,7 @@ identity:
   email: alex@example.com
   links:
     linkedin: https://www.linkedin.com/in/alex-example
-  output_name_pattern: "{first}-{last}-{company_slug}-{kind}"
+  output_name_pattern: "{first}-{last}-{kind}"
 
 targets:
   roles: [Senior Backend Engineer, Staff Backend Engineer]

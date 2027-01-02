@@ -8,7 +8,8 @@ sh .jobsearch/run build_application <company-folder> [--cv] [--letter] [--verify
 
 - Reads `<company-folder>/spec.json`. Builds the sections present (`cv`, `letter`) unless `--cv` / `--letter` narrows it.
 - Starts from the untouched base CV (`paths.base_cv`) and converts with LibreOffice (`soffice`, must be installed); prints the paragraphs it cut.
-- `--spec spec-<role>.json` builds a second role at the same company; set a distinct `file_name` in that spec so outputs do not clash.
+- Output names come from `identity.output_name_pattern` only (default `{first}-{last}-{kind}`: no company or role). Do not rename or copy the outputs; a `file_name` in a spec is ignored.
+- A second role at the same company uses `--spec spec-<role>.json --out-dir <company-folder>/<role>`, so the same names do not clash.
 - `--verify` runs `verify_pdf.py` (pages, ATS text layer, ASCII date hyphens, the profile email, `must_contain`), `verify_layout.py`, and a keyword coverage list.
 - **Never overwrites existing output** (submitted materials are immutable): use `--out-dir DIR` for a test rebuild; `--force` only on purpose.
 - Exit code 1 if the page count or layout fails.
@@ -38,8 +39,7 @@ sh .jobsearch/run build_application <company-folder> [--cv] [--letter] [--verify
     "keep_together": [32],
     "max_pages": 2,
     "must_contain": ["critical keyword"],
-    "keywords": ["coverage list"],
-    "file_name": "optional override of identity.output_name_pattern"
+    "keywords": ["coverage list"]
   },
   "letter": {
     "headline": "defaults to cv.title",
@@ -48,8 +48,7 @@ sh .jobsearch/run build_application <company-folder> [--cv] [--letter] [--verify
     "salutation": "Dear Team,",
     "paragraphs": ["...", "..."],
     "closing": "Best regards,",
-    "max_chars": 1000,
-    "file_name": "optional override"
+    "max_chars": 1000
   }
 }
 ```

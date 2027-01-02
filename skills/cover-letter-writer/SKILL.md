@@ -115,7 +115,7 @@ The letter is built from the `letter` section of the company folder's spec, not 
 
 ## Post-Completion Workflow
 
-1. Outputs are in the company folder, named by `$P.identity.output_name_pattern` with kind `Cover-Letter` (`.docx` and `.pdf`).
+1. Outputs are in the company folder, named by `$P.identity.output_name_pattern` with kind `Cover-Letter` (`.docx` and `.pdf`). Use those names as they are: do not rename or copy the files.
 2. If a tracker row exists, no status change is needed (the letter is part of the in-progress phase (`$P.tracker.status_roles.in_progress`)).
 3. Run `sh .jobsearch/run cleanup` (dry run first) if LibreOffice left lock or temp files.
 
